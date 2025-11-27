@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Cyber XMD Dashboard</title></head>
+<body style="background:#05030A;color:#EAF2FF;font-family:Arial,Helvetica,sans-serif;text-align:center;padding:30px">
+  <h1>Cyber XMD</h1>
+  <img src="/assets/logo.gif" alt="Cyber XMD" style="max-width:360px;border-radius:16px;box-shadow:0 0 18px rgba(0,255,255,.35)"/>
+  <div id="status" style="margin:16px 0 6px;"></div>
+  <div id="qr" style="margin-top:10px"></div>
+<script>
+async function poll(){
+  try{
+    const r = await fetch('/qr'); const j = await r.json();
+    document.getElementById('status').innerText = 'Status: ' + (j.status||'unknown');
+    if (j.qr) document.getElementById('qr').innerHTML = '<img src="'+j.qr+'" style="max-width:300px;border:2px solid #0ff;padding:6px;border-radius:12px"/><p>Scan via WhatsApp → Linked Devices</p>';
+    else document.getElementById('qr').innerHTML = '<p>No QR right now.</p>';
+  }catch(e){ document.getElementById('qr').innerText='Error fetching QR'; }
+}
+setInterval(poll, 3000); poll();
+</script>
+</body>
+</html>
